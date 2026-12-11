@@ -1815,3 +1815,182 @@ ul {
         background: #16a34a;
     }
 }
+
+/* ============================================================
+   ÜRÜNLER SAYFASI FİLTRE VE KART HİZALAMA
+   ============================================================ */
+.product-filter-bar {
+    background: var(--surface-bg);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 16px 0;
+    position: sticky;
+    top: 78px;
+    z-index: 900;
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-pill {
+    appearance: none;
+    border: 1px solid var(--border-subtle);
+    background: #ffffff;
+    color: var(--slate-700);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-pill:hover {
+    border-color: var(--brand-red);
+    color: var(--brand-red);
+    transform: translateY(-1px);
+}
+
+.filter-pill.active {
+    background: var(--brand-red);
+    border-color: var(--brand-red);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(225, 29, 72, 0.25);
+}
+
+.filter-pill-link {
+    background: var(--dark-navy);
+    border-color: var(--dark-navy);
+    color: #ffffff;
+}
+
+.filter-pill-link:hover {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+}
+
+.section-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.brand-error-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brand-red);
+    background: rgba(225, 29, 72, 0.08);
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+
+.brand-error-link:hover {
+    background: rgba(225, 29, 72, 0.16);
+}
+
+.page-product .product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.page-product .product-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: var(--surface-bg);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    min-height: 220px;
+}
+
+.page-product .product-image img {
+    max-height: 200px;
+    width: auto;
+    object-fit: contain;
+}
+
+.page-product .product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-red);
+    background: rgba(225, 29, 72, 0.08);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.page-product .product-info h3 {
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    color: var(--dark-navy);
+}
+
+.page-product .product-specs {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--slate-700);
+}
+
+.page-product .tech-link-item {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.spare-parts-banner {
+    background: linear-gradient(135deg, var(--dark-navy) 0%, #1e293b 100%);
+    color: #ffffff;
+    padding: 48px 20px;
+}
+
+.spare-parts-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.spare-parts-inner h2 {
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+}
+
+.spare-parts-inner p {
+    color: #cbd5e1;
+    max-width: 640px;
+}
+
+@media (max-width: 768px) {
+    .product-filter-bar {
+        position: static;
+    }
+}

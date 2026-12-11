@@ -399,4 +399,21 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         document.body.appendChild(bar);
     }
+
+    // --- 6. ÜRÜNLER SAYFASI MARKA FİLTRELEME ---
+    const filterPills = document.querySelectorAll('.product-filter-bar .filter-pill[data-filter]');
+    const productGroups = document.querySelectorAll('.page-product .product-group');
+    if (filterPills.length > 0 && productGroups.length > 0) {
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                const target = pill.getAttribute('data-filter');
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+
+                productGroups.forEach(group => {
+                    group.style.display = (target === 'all' || group.id === target) ? '' : 'none';
+                });
+            });
+        });
+    }
 });
