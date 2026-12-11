@@ -167,7 +167,7 @@ async function yedekParcalariYukle() {
                 <div class="product-card" data-name="${isim.toLowerCase()}" data-brand="${marka.toLowerCase()}">
                     <div class="product-image-container">
                         <button type="button" class="img-zoom-btn" onclick="openLightbox('${resimYolu}')" aria-label="${isim} resmini büyüt">
-                <img src="${resimYolu}" alt="${isim}" class="product-img" onerror="this.src='../img/placeholder.jpg'">
+                <img src="${resimYolu}" alt="${isim}" class="product-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='../img/logo/guneri-teknik.webp'">
                          </button>
                     </div>
                     <div class="product-info">
@@ -188,7 +188,13 @@ async function yedekParcalariYukle() {
                 </div>`;
             }
         });
-    } catch (e) { console.error(e); }
+    } catch (e) {
+        console.error(e);
+        const container = document.querySelector('.parts-container');
+        if (container) {
+            container.innerHTML = '<div class="no-results-message" style="display:block;"><i class="fas fa-info-circle"></i><p>Yedek parça listesi şu anda yüklenemedi.</p><span>Sayfayı doğrudan dosya olarak (file://) açtıysanız tarayıcı Google Sheets bağlantısını engeller; canlı sitede veya yerel sunucuda otomatik yüklenir.</span></div>';
+        }
+    }
 }
 
 // --- ARAMA FONKSİYONU (X Butonu Düzeltildi) ---
