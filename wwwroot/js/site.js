@@ -422,4 +422,22 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // --- 7. BLOG SAYFASI KATEGORİ FİLTRELEME ---
+    const blogPills = document.querySelectorAll('.blog-filter-bar .filter-pill[data-blog-filter]');
+    const blogCards = document.querySelectorAll('.page-blog .blog-card');
+    if (blogPills.length > 0 && blogCards.length > 0) {
+        blogPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                const target = pill.getAttribute('data-blog-filter');
+                blogPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+
+                blogCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    card.style.display = (target === 'all' || cat === target) ? '' : 'none';
+                });
+            });
+        });
+    }
 });
